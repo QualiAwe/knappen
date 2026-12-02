@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knappen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugn fälthandbok, tydlig i regn och dåligt ljus
+   IDEA: ett fältkort i fickan – ett vägval i taget, som att följa en stig
+   PICTURE: själva nyckeln; svaret ringas in med en handritad ring
+   COLOUR and TYPE: barkbrunt, lavgrönt, svavelgul pruina; Fraunces + Atkinson Hyperlegible
+   LAYOUT: en smal kolumn, stora val-knappar, flikar Nyckel / Info */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f2ea,#14130f);--card:light-dark(#ffffff,#1f1d17);--ink:light-dark(#1c1b16,#efede4);
+--mute:light-dark(#5e5b50,#a8a495);--bark:light-dark(#3a2e24,#2a221b);--lichen:light-dark(#5f7f4f,#9cbf86);
+--sulf:#e8c51b;--line:light-dark(#dcd9cc,#353229);--bark-ink:#f3efe4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sulf);outline-offset:2px}
+header{background:var(--bark);color:var(--bark-ink);padding:14px max(4vw,16px) 0}
+.top{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
+.top h1{font-size:30px;letter-spacing:-.01em}
+.top svg{width:34px;height:34px;flex:none}
+.tabs{display:flex;gap:4px;max-width:720px;margin:12px auto 0}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#d9d1c1;font-weight:700;font-size:17px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.where{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--mute);font-size:15px;margin-bottom:6px}
+.where b{color:var(--lichen)}
+.q{font-size:clamp(24px,5vw,32px);margin:0 0 18px}
+.opts{display:grid;gap:14px}
+.opt{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-align:left;min-height:88px;padding:16px 18px;
+background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:0 2px 0 var(--line);transition:transform .12s,border-color .12s}
+.opt:hover{border-color:var(--lichen)}
+.opt:active{transform:translateY(2px);box-shadow:none}
+.pin{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--lichen);color:#10140c;
+font:700 18px Fraunces,serif;position:relative}
+.opt span.t{font-size:18px}
+.opt small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:700}
+.btn.main{background:var(--bark);border-color:var(--bark);color:var(--bark-ink)}
+.btn[disabled]{opacity:.4;cursor:default}
+.trail{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.trail h3{font:700 14px "Atkinson Hyperlegible",sans-serif;color:var(--mute);margin-bottom:8px}
+.trail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.trail button{width:100%;text-align:left;border:0;background:none;padding:6px 0;font-size:15px;color:var(--mute);min-height:36px}
+.trail button b{color:var(--ink);font-weight:700;margin-right:6px}
+.trail button:hover{color:var(--ink)}
+.res{text-align:center;padding:26px 8px 8px}
+.res .kick{color:var(--mute);font-size:15px}
+.ring{position:relative;display:inline-block;padding:26px 34px;margin:10px 0 6px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring path{fill:none;stroke:var(--sulf);stroke-width:5;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ring h2{font-size:clamp(30px,7vw,46px);font-style:italic;position:relative}
+.sv{font:700 24px Fraunces,Georgia,serif;margin:2px 0 14px}
+.sv:first-letter{text-transform:uppercase}
+.af{color:var(--lichen);font-weight:700;text-decoration:none;white-space:nowrap}.af:hover{text-decoration:underline}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.ot{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}.mini{font-size:12px;font-weight:700;padding:1px 6px;border-radius:999px;border:1px solid var(--line)}.oldi{color:var(--mute);font-style:italic}
+.lit{margin:0;padding-left:1.1em;display:grid;gap:8px;font-size:15px}
+.old{color:var(--mute);font-size:15px;margin:-10px 0 14px;font-style:italic}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tag.rl{background:#b8321f;color:#fff;border-color:#b8321f}.tag.rl-NT{background:#d9a21b;color:#1c1b16;border-color:#d9a21b}.tag.rl-VU{background:#d9661b;border-color:#d9661b}
+.mini.rl-NT{background:#d9a21b;color:#1c1b16}.mini.rl-VU{background:#d9661b;color:#fff}.mini.rl-EN,.mini.rl-CR{background:#b8321f;color:#fff}
+.tag.s{background:var(--lichen);color:#10140c;border-color:var(--lichen)}
+.note{max-width:480px;margin:16px auto 0;color:var(--mute);font-size:16px}
+.res .bar{justify-content:center}
+.info section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.info h2{font-size:26px;margin-bottom:10px}
+.info h3{font-size:20px;margin:18px 0 6px}
+.info p{margin:0 0 10px}
+.sp{padding:10px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.sp:first-of-type{border-top:0}
+.sp .n{font-weight:700}.sp .n i{font-family:Fraunces,serif;font-size:18px}
+.sp.hi{animation:hi 2s ease-out}
+@keyframes hi{from{background:color-mix(in srgb,var(--sulf) 40%,transparent)}to{background:transparent}}
+.sp p{margin:4px 0 0;color:var(--mute)}
+dl{margin:0;display:grid;gap:8px}dt{font-weight:700}dd{margin:0 0 6px;color:var(--mute)}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.jump a{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.other{font-size:15px;color:var(--mute);margin-top:8px}
+@media(prefers-reduced-motion:reduce){.ring path{animation:none;stroke-dashoffset:0}.opt{transition:none}.sp.hi{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 34 L24 14" stroke="#f3efe4" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="25.5" cy="11" rx="9" ry="5.2" transform="rotate(-28 25.5 11)" fill="#e8c51b"/></svg>
+    <h1>Knappen</h1>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-key" aria-selected="true">Nyckel</button>
+    <button role="tab" id="tab-info" aria-selected="false">Info</button>
+  </nav>
+</header>
+<main>
+  <div id="view-key"></div>
+  <div id="view-info" class="info" hidden></div>
+</main>
+<script>
+{
+const RL={RE:'nationellt utdöd',CR:'akut hotad',EN:'starkt hotad',VU:'sårbar',NT:'nära hotad',DD:'kunskapsbrist'};
+const G='Släkte';
+// Nyckelsteg: [rubrik, nummer, [a-text, mål], [b-text, mål]]
+const N={
+g1:[G,'1',['Mazaedium på huvudet <b>saknas</b>','g2'],['Mazaedium på huvudet <b>finns</b>','g3']],
+g2:[G,'2',['På <b>aspkvistar</b>','ph1'],['Annat substrat','r:chaenothecopsis']],
+g3:[G,'3',['Sporlagret <b>mörkgrönt</b>','mi1'],['Sporlagret <b>brunt–svart</b> <small>kan dock ha gul eller vit pruina</small>','g4']],
+g4:[G,'4',['Apothecier (huvuden) <b>sittande, oskaftade</b> <small>sotlavar m.fl., f.d. Cyphelium</small>','cy1'],['Apothecier med <b>längre skaft</b>','g5']],
+g5:[G,'5',['Bål grågrön, skaft <b>långt (–3,5 mm) och vågigt</b>, huvud med gråvit pruina <small>smalskaftslav, f.d. Cybebe</small>','r:cybebe'],['Annat','g6']],
+g6:[G,'6',['Sporlager <b>vitt–rödbrunt</b>, skaftet blekt rödbrunt','r:sclerophora'],['Sporlager <b>brunt eller svart</b>, skaft svart <small>båda kan ha gul, vit eller brun pruina</small>','g7']],
+g7:[G,'7',['Sporlager <b>svart</b>, skaft svart <small>kan ha gul eller vit pruina</small>','ca1'],['Sporlager <b>brunt</b>, skaft svart <small>båda kan ha gul, vit eller brun pruina</small>','ch1']],
+ph1:['Phaeocalicium – kvistspikar','1',['Apothecier 0,5–1,3 mm, <b>svart skaft</b> <small>K+ grönt</small>','r:ppraecedens'],['Apothecier 0,3–0,6 mm, skaft i väta <b>brunaktigt</b> <small>K+ rött</small>','r:ppopulneum']],
+mi1:['Microcalicium – ärgspikar','1',['Apothecier <b>oskaftade</b> eller med mycket kort skaft (0,2 mm)','r:mdisseminatum'],['Apothecier med <b>längre skaft</b>','mi2']],
+mi2:['Microcalicium – ärgspikar','2',['Skaft 0,4–1,1 mm, på <b>brunrötad ved</b>','r:mahlneri'],['Skaft 0,6–1,8 mm, på <b>jord, silikatsten, trädrötter eller ved</b>','r:marenarium']],
+cy1:['Sotlavar m.fl. (f.d. Cyphelium)','1',['Bål <b>gulgrön</b>','cy2'],['Bål <b>grön–grå</b>','cy3']],
+cy2:['Sotlavar m.fl. (f.d. Cyphelium)','2',['Apothecier <b>sittande</b>, på avbarkade tallgrenar, hög höjd och fjällnära skog','r:cypinicola'],['Apothecier <b>insänkta</b>, på tallved, trästaket och stocklador, hela Sverige','r:cytigillare']],
+cy3:['Sotlavar m.fl. (f.d. Cyphelium)','3',['Apothecier <b>stora (1,5–2,5 mm)</b>, bål grå','r:cyinquinans'],['Apothecier <b>mindre (0,4–0,7 mm)</b>, bål grönaktigt grå','r:cykarelicum']],
+ca1:['Calicium – spiklavar','1',['Huvudets undersida <b>brun</b>','ca2'],['Huvudets undersida <b>svart</b> eller med vit eller gul pruina','ca3']],
+ca2:['Calicium – spiklavar','2',['Bål <b>insänkt</b>','r:casalicinum'],['Bål <b>grönvårtig</b>','r:caviride']],
+ca3:['Calicium – spiklavar','3',['<b>Grön–grå vårtig</b> bål','r:caparvum'],['Bål <b>insänkt</b>','ca4']],
+ca4:['Calicium – spiklavar','4',['Apothecie <b>utan pruina</b>','ca5'],['Apothecie <b>med gul eller vit pruina</b> på huvudets undersida eller som en ring synlig ovanifrån','ca6']],
+ca5:['Calicium – spiklavar','5',['På <b>tallved</b>','r:cadenigratum'],['På <b>kvistar av lövträd</b>, främst gråal','r:caadaequatum']],
+ca6:['Calicium – spiklavar','6',['Apothecie med <b>gul</b> pruina','r:catrabinellum'],['Apothecie med <b>vit</b> pruina','r:caglaucellum']],
+ch1:['Chaenotheca – nållavar','1',['Skaftets övre del (minst huvudets undersida), ibland hela huvudet, <b>gulpruinös</b>','ch2'],['Skaft och huvud <b>utan pruina</b>, eller med <b>vit eller brun</b> pruina','ch8']],
+ch2:['Chaenotheca – nållavar','2',['Bål <b>vitgrynig–sorediös</b>','r:chsubroscida'],['Bål insänkt, <b>gul eller grön</b>','ch3']],
+ch3:['Chaenotheca – nållavar','3',['Bål <b>insänkt</b>','ch4'],['Bål <b>grön eller gul</b>, vårtig eller pulverartad','ch5']],
+ch4:['Chaenotheca – nållavar','4',['Ofta <b>hela apothecien</b> med svavelgul pruina, skaft <b>kort (0,4–1,4 mm)</b>','r:chbrachypoda'],['Ovanpå huvudet och nederst på skaftet <b>utan pruina</b>, skaft <b>längre (0,9–1,9 mm)</b>','r:chlaevigata']],
+ch5:['Chaenotheca – nållavar','5',['Bål vårtig och <b>knallgul</b>','r:chchrysocephala'],['Bål <b>grön–gulgrön</b>, vårtig eller pulverartad','ch6']],
+ch6:['Chaenotheca – nållavar','6',['Bål gulgrön och <b>pulverartad</b>, i samma färg som pruinan på skaft och huvud','r:chfurfuracea'],['Bål <b>vårtig</b> och i <b>mörkare grön</b> färg än den gula pruinan','ch7']],
+ch7:['Chaenotheca – nållavar','7',['<b>Större delen av skaftet</b> gulpruinöst','r:chchlorella'],['<b>Endast huvudets undersida</b> gulpruinös','r:chphaeocephala']],
+ch8:['Chaenotheca – nållavar','8',['Skaft <b>långt och vågigt</b>, hela huvudet och övre delen av skaftet <b>brunpruinöst</b>','r:chgracillima'],['Skaft oftast kortare och rakare, pruina <b>vit eller saknas</b>','ch9']],
+ch9:['Chaenotheca – nållavar','9',['Pruina <b>saknas</b>','ch10'],['Huvudets undersida med <b>vit pruina</b>','ch11']],
+ch10:['Chaenotheca – nållavar','10',['Bål <b>insänkt</b>','r:chbrunneola'],['Bål <b>vitgrå, kornig</b>','r:chferruginea']],
+ch11:['Chaenotheca – nållavar','11',['Bål <b>insänkt</b>','r:chxyloxena'],['<b>Grön</b> bål','ch12']],
+ch12:['Chaenotheca – nållavar','12',['Bål pulverartad, <b>ljusgrön</b>, huvudets undersida <b>vitluddig</b>','r:chstemonea'],['Bål vårtig, <b>gröngrå</b>, huvudets undersida vitpruinös men <b>ej luddig</b>','r:chtrichialis']]
+};
+// Släkten med kommentarer och arter: [id, vetenskapligt namn, svenskt namn, rödlista, signalart, kommentar]
+const GEN=[
+{id:'phaeo',name:'Phaeocalicium',sv:'kvistspikar',txt:'Fynd av Phaeocalicium-arter är alltid intressanta. De växer högt upp i trädkronan på aspar, så enklast letar man efter dem på nedblåsta grenar. Mikroskopering är nödvändig för säker bestämning, eftersom ytterligare tre arter är funna i norra Sverige (Foucard 1990; Ahti m.fl. 1999).',sp:[
+['ppraecedens','Phaeocalicium praecedens','stor kvistspik',null,1,''],
+['ppopulneum','Phaeocalicium populneum','kvistspik',null,1,'']]},
+{id:'chaenothecopsis',name:'Chaenothecopsis',sv:'svartspikar',txt:'15 arter av Chaenothecopsis har påträffats i Sverige och mikroskopering är nödvändig för säker bestämning (Foucard 1990; Ahti m.fl. 1999).',ot:[['Chaenothecopsis fennica','blågrå svartspik','NT',0,6487],['Chaenothecopsis haematopus','rödskaftad svartspik','VU',0,1794],['Chaenothecopsis nana','liten svartspik','NT',0,228579]],sp:[
+['cviridialba','Chaenothecopsis viridialba','vitskaftad svartspik','VU',1,'Enklaste arten att känna igen och den mest använda i nyckelbiotopinventeringar: svart huvud och vitt skaft. En nordlig art som främst påträffas på gran i skuggiga och fuktiga lägen. Kan ofta hittas på undersidan av grenvinklar invid stammen på grova granar. En bra gammelskogsindikator på granskogar med lång trädkontinuitet.']]},
+{id:'micro',name:'Microcalicium',sv:'ärgspikar',txt:'',sp:[
+['mdisseminatum','Microcalicium disseminatum','ärgspik',null,0,'Vanlig art, särskilt på bark av granar.'],
+['mahlneri','Microcalicium ahlneri','kortskaftad ärgspik','NT',1,'Barrskogsart som kräver hög luftfuktighet och kontinuerlig tillgång på gran- eller tallstubbar. Återfinns främst i gamla skogar.'],
+['marenarium','Microcalicium arenarium','långskaftad ärgspik',null,0,'Skuggiga, fuktiga lägen på de substrat som nämns i nyckeln.']]},
+{id:'cyph',name:'Acolium och Calicium',sv:'sotlavar och ladlavar (f.d. Cyphelium)',txt:'Släktet Cyphelium finns inte längre i Dyntaxa. Arterna är uppdelade på Acolium (sotlavar) och Calicium. Nyckeln fungerar som förut – bara namnen har ändrats.',ot:[['Calicium notarisii','sydlig ladlav','EN',0,499,'Cyphelium notarisii'],['Acolium sessile','parasitsotlav','NT',0,501,'Cyphelium sessile'],['Calicium trachylioides','grå ladlav','CR',0,503,'Cyphelium trachylioides']],sp:[
+['cypinicola','Calicium pinicola','fjällsotlav','VU',0,'Endast påträffad längs fjällkedjan och är sällsynt.'],
+['cytigillare','Calicium tigillare','ladlav','NT',1,'Torr och hård ved i exponerade lägen, både naturlig och uppsatt av människan (dock endast obehandlat trä).'],
+['cyinquinans','Acolium inquinans','sotlav',null,1,'På ved av barrträd, staket och lador. Vanligare i södra Sverige.'],
+['cykarelicum','Acolium karelicum','liten sotlav','VU',1,'Nordlig art med höga krav på luftfuktighet och gamla grovbarkiga granar, där man oftast hittar den vid basen. Mycket använd vid inventeringar och en bra gammelskogsindikator för granskogar med lång trädkontinuitet.']]},
+{id:'cybebe',name:'Chaenotheca gracilenta',sv:'smalskaftslav (f.d. Cybebe)',txt:'',sp:[
+['cybebe','Chaenotheca gracilenta','smalskaftslav','VU',1,'Var länge ensam i släktet Cybebe men förs numera till Chaenotheca. Lätt att känna igen när man sett den en gång. Har höga krav på luftfuktighet och skuggiga lägen och finns i norra Sverige i naturgranskogar. Lämpliga lokaler är bl.a. bergbranter och bäckraviner. Ganska oberoende av trädslag hittas den i håligheter eller vid basen av grova stubbar, levande träd och rotvältor. Tung art i naturvårdssammanhang!']]},
+{id:'sclero',name:'Sclerophora',sv:'blekspikar',txt:'Endast S. coniophaea att bry sig om i övre Norrland.',ot:[['Sclerophora amabilis','sydlig blekspik','NT',1,1689],['Sclerophora farinacea','brunskaftad blekspik','VU',1,1468],['Sclerophora pallida','gulvit blekspik','VU',1,6471,'Sclerophora nivea'],['Sclerophora peronella','liten blekspik','VU',1,1469]],sp:[
+['sclerophora','Sclerophora coniophaea','rödbrun blekspik','NT',1,'Kräver hög luftfuktighet och växer på ved av björk och gran samt vid basen av levande grova granar. Snäppet högre som indikatorart för gamla orörda granskogar än liten sotlav (Acolium karelicum) och vitskaftad svartspik (Chaenothecopsis viridialba).']]},
+{id:'cal',name:'Calicium',sv:'spiklavar',txt:'',ot:[['Calicium abietinum','vedspik','VU',0,213],['Calicium adspersum','gulpudrad spiklav',null,1,6436],['Calicium corynellum','klippspik',null,0,228384],['Calicium lenticulare','skuggspiklav','CR',0,216],['Calicium quercinum','ekspik','VU',0,218]],sp:[
+['casalicinum','Calicium salicinum','kopparspik',null,0,'Vanlig art på ved av löv- och barrträd.'],
+['caviride','Calicium viride','grön spiklav',null,0,'Vanlig art på bark och ved av barrträd, söderut även på lövträd.'],
+['caparvum','Calicium parvum','liten spiklav',null,1,'Framför allt på tallbark, tämligen ovanlig.'],
+['cadenigratum','Calicium denigratum','blanksvart spiklav','NT',1,'Uteslutande på tallved, hård och torr, t.ex. torrakor i myrkanter. Tämligen ovanlig.'],
+['caadaequatum','Allocalicium adaequatum','mörkhövdad spiklav',null,1,'Nordlig art som växer på kvistar av gråal (även sälg och asp) på platser med hög luftfuktighet, som älvdalar och bäckraviner. Ovanlig, men har eftersökts flitigare på senare tid.'],
+['catrabinellum','Calicium trabinellum','gulkantad spiklav',null,0,'Vanlig art på ved av främst tall, men även gran, björk och sälg.'],
+['caglaucellum','Calicium glaucellum','svart spiklav',null,0,'Som gulkantad spiklav, men även på bark av barrträd.']]},
+{id:'chae',name:'Chaenotheca',sv:'nållavar',txt:'Särskilt svårbestämda är några arter i gruppen med gulpruinösa arter, där mikroskopering ibland behövs för säker artbestämning. De kan variera i om bålen är insänkt eller synlig, så man kommer inte alltid rätt i nyckeln.',ot:[['Chaenotheca cinerea','blekskaftad nållav','EN',0,307],['Chaenotheca hispidula','parknål','NT',0,309]],sp:[
+['chsubroscida','Chaenotheca subroscida','vitgrynig nållav','NT',1,'Nordlig art som främst växer på granbark i äldre skuggiga granskogar.'],
+['chbrachypoda','Chaenotheca brachypoda','gulnål',null,0,'På barr- och lövträdsved, ibland även på bark, i skuggiga och fuktiga lägen. Vanligare i norra Sverige.'],
+['chlaevigata','Chaenotheca laevigata','nordlig nållav','NT',1,'Nordlig art som främst växer på gran- och tallved i naturskogar med relativt hög luftfuktighet. Även på lövträd. Högt indikatorvärde för orörda granskogar med lång kontinuitet.'],
+['chchrysocephala','Chaenotheca chrysocephala','grynig nållav',null,0,'Vanlig art, särskilt på bark av granstammar.'],
+['chfurfuracea','Chaenotheca furfuracea','ärgnål',null,0,'Vanlig art i skuggiga mikrohabitat: rotvältor, rotvinklar, stubbar, klippöverhäng m.m.'],
+['chchlorella','Chaenotheca chlorella','kornig nållav',null,1,'Ganska skuggiga och fuktiga lägen på avbarkade stubbar och torrakor av löv- och barrträd.'],
+['chphaeocephala','Chaenotheca phaeocephala','brun nållav',null,1,'På ved av löv- och barrträd. Främst i södra Sveriges hagmarkslandskap och ovanlig i norra Sverige.'],
+['chgracillima','Chaenotheca gracillima','brunpudrad nållav','NT',1,'Lätt att känna igen på den bruna pruinan och flitigt använd i naturvårdssammanhang. På avbarkade barr- och lövträdsstubbar och basen av torrakor i fuktiga och skuggiga lägen. Bra indikator på naturgranskogar.'],
+['chbrunneola','Chaenotheca brunneola','vednål',null,0,'Vanlig art, framför allt på barrträdsstubbar.'],
+['chferruginea','Chaenotheca ferruginea','rostfläckig nållav',null,0,'Främst på bark av tall, men även gran och lövträd liksom på ved.'],
+['chxyloxena','Chaenotheca xyloxena','lövvedsnål',null,0,'Vanlig art på ved av barr- och lövträd. Någorlunda skuggigt och fuktigt.'],
+['chstemonea','Chaenotheca stemonea','luddnål',null,0,'Relativt vanlig art vid basen av stubbar och stammar, på bark, särskilt nere i rotvinkeln på granar.'],
+['chtrichialis','Chaenotheca trichialis','grå nållav',null,0,'Vanlig art på bark och ved av såväl löv- som barrträd.']]}
+];
+const AF={ppraecedens:1192,ppopulneum:1191,cviridialba:314,mdisseminatum:229369,mahlneri:1049,marenarium:6460,cypinicola:500,cytigillare:502,cyinquinans:6443,cykarelicum:498,cybebe:492,sclerophora:1467,casalicinum:228391,caviride:228393,caparvum:6438,cadenigratum:6437,caadaequatum:214,catrabinellum:261385,caglaucellum:228386,chsubroscida:6440,chbrachypoda:6439,chlaevigata:310,chchrysocephala:228559,chfurfuracea:228562,chchlorella:306,chphaeocephala:311,chgracillima:308,chbrunneola:228557,chferruginea:228561,chxyloxena:228572,chstemonea:228569,chtrichialis:228571};
+const afUrl=id=>'https://artfakta.se/taxa/'+id;
+const afLink=(id,label)=>id?`<a class="af" href="${afUrl(id)}" target="_blank" rel="noopener">${label||'Artfakta'} ↗</a>`:'';
+const OLD={cypinicola:'Cyphelium pinicola',cytigillare:'Cyphelium tigillare',cyinquinans:'Cyphelium inquinans',cykarelicum:'Cyphelium karelicum',cybebe:'Cybebe gracilenta',caadaequatum:'Calicium adaequatum'};
+const SP={};GEN.forEach(g=>g.sp.forEach(s=>SP[s[0]]={id:s[0],sci:s[1],sv:s[2],rl:s[3],s:s[4],gen:g,old:OLD[s[0]],af:AF[s[0]]}));
+// Chaenothecopsis bestäms bara till släkte i fält
+SP.chaenothecopsis={id:'chaenothecopsis',sci:'Chaenothecopsis',sv:'svartspikar',rl:null,s:0,genus:1,gen:GEN[1],
+ note:'Släktet kräver mikroskop för säker artbestämning. Svart huvud och vitt skaft? Då är det troligen vitskaftad svartspik, C. viridialba.',more:'cviridialba'};
+
+const $=s=>document.querySelector(s);
+const vk=$('#view-key'),vi=$('#view-info');
+let path=['g1'];
+try{const p=JSON.parse(localStorage.getItem('knappen-path'));if(Array.isArray(p)&&p.length&&p.every(x=>N[x]||x.startsWith('r:')))path=p}catch(e){}
+const save=()=>{try{localStorage.setItem('knappen-path',JSON.stringify(path))}catch(e){}};
+const strip=h=>h.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,'');
+
+function choose(k){const cur=path[path.length-1];const n=N[cur];if(!n)return;path.push(n[k==='a'?2:3][1]);render(true)}
+function back(){if(path.length>1){path.pop();render(true)}}
+function restart(){path=['g1'];render(true)}
+
+function trail(){
+  const items=[];
+  for(let i=0;i<path.length-1;i++){const n=N[path[i]],nx=path[i+1],k=n[2][1]===nx?'a':'b';
+    items.push(`<li><button data-go="${i}"><b>${n[0]===G?'Släkte':n[0].split(' ')[0]} ${n[1]}${k}</b>${strip(n[k==='a'?2:3][0])}</button></li>`)}
+  return items.length?`<div class="trail"><h3>Dina val – tryck för att gå tillbaka dit</h3><ol>${items.join('')}</ol></div>`:'';
+}
+function tags(s){let t='';t+=s.rl?`<span class="tag rl rl-${s.rl}">Rödlistad: ${s.rl} ${RL[s.rl]}</span>`:'<span class="tag">Ej rödlistad</span>';if(s.s)t+='<span class="tag s">Signalart</span>';return t}
+
+function render(focus){
+  save();
+  const cur=path[path.length-1];
+  if(cur.startsWith('r:')){
+    const s=SP[cur.slice(2)];
+    vk.innerHTML=`<div class="res">
+      <div class="kick">${s.genus?'Du har kommit fram till släktet':'Det är troligen'}</div>
+      <div class="ring"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M70 14 C150 -4 280 8 292 56 C302 100 210 118 140 116 C60 114 6 96 8 60 C10 28 60 12 128 8 C160 6 190 8 214 14"/></svg><h2>${s.sci}</h2></div>
+      <div class="sv">${s.sv}</div>${s.old?`<div class="old">tidigare ${s.old}</div>`:''}
+      <div class="tags">${tags(s)}</div>
+      ${s.note?`<p class="note">${s.note}</p>`:''}
+      <div class="bar"><button class="btn main" id="more">Läs om arten</button>${s.af?`<a class="btn" href="${afUrl(s.af)}" target="_blank" rel="noopener">Artfakta ↗</a>`:s.more?`<a class="btn" href="${afUrl(AF[s.more])}" target="_blank" rel="noopener">Artfakta: C. viridialba ↗</a>`:''}<button class="btn" id="bk">Ett steg tillbaka</button><button class="btn" id="rs">Börja om</button></div>
+    </div>${trail()}`;
+    $('#more').onclick=()=>openInfo(s.more||s.id);
+  }else{
+    const n=N[cur],depth=path.length;
+    vk.innerHTML=`<div class="where"><span><b>${n[0]===G?'Nyckel till släkten':n[0]}</b></span><span>Val ${depth}</span></div>
+      <h2 class="q">Vilket stämmer bäst?</h2>
+      <div class="opts">
+        <button class="opt" data-k="a"><span class="pin">${n[1]}a</span><span class="t">${n[2][0]}</span></button>
+        <button class="opt" data-k="b"><span class="pin">${n[1]}b</span><span class="t">${n[3][0]}</span></button>
+      </div>
+      <div class="bar"><button class="btn" id="bk" ${depth<2?'disabled':''}>Ett steg tillbaka</button><button class="btn" id="rs" ${depth<2?'disabled':''}>Börja om</button></div>
+      ${trail()}`;
+    vk.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b.dataset.k));
+  }
+  $('#bk').onclick=back;$('#rs').onclick=restart;
+  vk.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{path=path.slice(0,+b.dataset.go+1);render(true)});
+  if(focus){window.scrollTo({top:0});const f=vk.querySelector('.opt,#more');f&&f.focus({preventScroll:true})}
+}
+
+function others(list){return `<h3>Övriga svenska arter (ej i nyckeln)</h3><ul class="ot">${list.map(o=>`<li><i>${o[0]}</i> – ${o[1]}${o[2]?` <span class="mini rl-${o[2]}" title="${RL[o[2]]}">${o[2]}</span>`:''}${o[3]?' <span class="mini">S</span>':''}${o[5]?` <span class="oldi">(f.d. ${o[5]})</span>`:''} ${afLink(o[4],'Artfakta')}</li>`).join('')}</ul>`}
+function infoHTML(){
+  return `<div class="jump">${['om','ord',...GEN.map(g=>g.id),'sphinc','lit'].map(id=>{const g=GEN.find(x=>x.id===id);return `<a href="#" data-j="i-${id}">${g?g.name:id==='om'?'Om nyckeln':id==='ord'?'Ordlista':id==='lit'?'Litteratur':'Sphinctrina'}</a>`}).join('')}</div>
+  <section id="i-om"><h2>Om nyckeln</h2>
+    <p>Förenklad nyckel till knappnålslavar för fältanvändning i övre Norrland. Den är förenklad för att fungera i fält och inte kännas krånglig för nybörjaren – priset är lite förlorad precision.</p>
+    <p>Förenklingen gäller två saker: bara arter som förekommer någorlunda regelbundet i övre Norrland är med (sydliga arter och enstaka fynd är uteslutna), och nyckeln tar inte hänsyn till all variation inom arterna.</p>
+    <p>Knappnålslavar är ingen naturlig grupp, varken evolutionärt eller ekologiskt. De hålls ihop av praktiska skäl och för att de liknar varandra – oftast ett huvud på ett skaft. Calicium, Chaenotheca, Cybebe, Cyphelium och Sclerophora är äkta lavar. Chaenothecopsis, Microcalicium, Phaeocalicium och Sphinctrina är svampar som lever som parasiter på andra lavar eller bara är löst associerade med alger.</p>
+    <h3>Märkning</h3>
+    <p><b>Signalart</b> = används som signalart vid inventering av nyckelbiotoper.<br><b>Rödlistad</b> enligt Rödlistan 2025 (SLU Artdatabanken, fastställd 24 mars 2026): CR akut hotad, EN starkt hotad, VU sårbar, NT nära hotad, DD kunskapsbrist. ”Ej rödlistad” betyder att arten inte finns med på listan.</p>
+  </section>
+  <section id="i-ord"><h2>Ordlista</h2><dl>
+    <dt>Apothecie</dt><dd>Fruktkroppen – lavens ”huvud”, ofta på ett skaft.</dd>
+    <dt>Mazaedium</dt><dd>Sporlager som ligger som en lös, pulverartad massa ovanpå huvudet.</dd>
+    <dt>Pruina</dt><dd>Mjölaktig beläggning på apothecien. Kan vara vit, gråvit, gul eller rödbrun–brun. Gul pruina varierar från citrongul till gulgrön beroende på art, tydligast gulgrön hos ärgnål (<i>Chaenotheca furfuracea</i>). I nyckeln räknas den som gul.</dd>
+    <dt>Bål</dt><dd>Lavens kropp. ”Insänkt” bål syns inte på ytan, den växer inne i barken eller veden.</dd>
+    <dt>Sorediös</dt><dd>Med små grynlika spridningskorn på bålen.</dd>
+    <dt>K+</dt><dd>Färgreaktion med kalilut (KOH).</dd>
+  </dl></section>
+  ${GEN.map(g=>`<section id="i-${g.id}"><h2><i>${g.name}</i> – ${g.sv}</h2>${g.txt?`<p>${g.txt}</p>`:''}
+    ${g.sp.map(s=>`<div class="sp" id="sp-${s[0]}"><div class="n"><i>${s[1]}</i> – ${s[2]}</div>${OLD[s[0]]?`<div class="old" style="text-align:left;margin:2px 0 0">tidigare <i>${OLD[s[0]]}</i></div>`:''}<div class="tags" style="justify-content:flex-start;margin-top:6px">${tags({rl:s[3],s:s[4]})}</div>${s[5]?`<p>${s[5]}</p>`:''}<p style="margin-top:6px">${afLink(AF[s[0]],'Artfakta')}</p></div>`).join('')}${g.ot?others(g.ot):''}
+  </section>`).join('')}
+  <section id="i-sphinc"><h2><i>Sphinctrina</i> – parasitspikar</h2><p>Inga arter i nyckeln.</p>${others([['Sphinctrina anglica','ladparasitspik','EN',0,1514],['Sphinctrina leucopoda','liten parasitspik','EN',0,1515],['Sphinctrina turbinata','kortskaftad parasitspik','VU',0,1516]])}</section>
+  <section id="i-lit"><h2>Källor och litteratur</h2>
+    <p>Nyckeln och kommentarerna bygger på häftet <i>Guide till Norrlands knappnålslavar</i> av Johannes Bergsten, med den förenklade nyckeln för fältanvändning i övre Norrland. Vetenskapliga och svenska namn följer Dyntaxa (SLU Artdatabanken), december 2026. Rödlistekategorier enligt SLU Artdatabanken 2026: <i>Rödlistade arter i Sverige 2025</i> (SLU Artdatabanken rapporterar 37). Länkarna går till respektive arts sida på Artfakta (artfakta.se).</p>
+    <h3>Litteratur om knappnålslavar</h3>
+    <ul class="lit">
+      <li>Ahti, T., Jørgensen, P. M., Kristinsson, H., Moberg, R., Søchting, U. &amp; Thor, G. (red.) 1999: <i>Nordic lichen flora. Vol. 1. Introductory parts. Calicioid lichens and fungi.</i> Uddevalla.</li>
+      <li>Foucard, T. 1990: <i>Svensk skorplavsflora.</i> Lund.</li>
+      <li>From, J. &amp; Delin, A. (red.) 1997: <i>Art- och biotopbevarande i skogen – med utgångspunkt från Gävleborgs län.</i> Gävle.</li>
+      <li>Hallingbäck, T. 1995: <i>Ekologisk katalog över lavar.</i> ArtDatabanken, SLU, Uppsala.</li>
+      <li>Olsson, A. O. &amp; Gransberg, M. (red.) 1993: <i>Indikatorarter för identifiering av naturskogar i Norrbotten.</i> Naturvårdsverket rapport 4276.</li>
+      <li>Santesson, R. 1993: <i>The lichens and lichenicolous fungi of Sweden and Norway.</i> Lund.</li>
+      <li>Thor, G. &amp; Arvidsson, L. (red.) 1999: <i>Rödlistade lavar i Sverige – Artfakta.</i> ArtDatabanken, SLU, Uppsala.</li>
+      <li>Tibell, L. 1977: Lavordningen Caliciales i Sverige. Inledning och släktet Calicium. <i>Svensk Botanisk Tidskrift</i> 71: 239–259.</li>
+      <li>Tibell, L. 1978: Lavordningen Caliciales i Sverige. Släktena Chaenotheca och Coniocybe. <i>Svensk Botanisk Tidskrift</i> 72: 171–188.</li>
+      <li>Tibell, L. 1980: Lavordningen Caliciales i Sverige. Släktena Cyphelium, Microcalicium, Sphaerophorus, Sphinctrina, Thelomma och Tholurna. <i>Svensk Botanisk Tidskrift</i> 74: 55–69.</li>
+    </ul></section>`;
+}
+vi.innerHTML=infoHTML();
+vi.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth'})});
+
+function tab(which){
+  const k=which==='key';
+  $('#tab-key').setAttribute('aria-selected',k);$('#tab-info').setAttribute('aria-selected',!k);
+  vk.hidden=!k;vi.hidden=k;
+  try{localStorage.setItem('knappen-tab',which)}catch(e){}
+}
+function openInfo(id){
+  tab('info');const el=document.getElementById('sp-'+id);
+  if(el){el.scrollIntoView({block:'center'});el.classList.remove('hi');void el.offsetWidth;el.classList.add('hi')}
+}
+$('#tab-key').onclick=()=>{tab('key');window.scrollTo({top:0})};
+$('#tab-info').onclick=()=>{tab('info');window.scrollTo({top:0})};
+document.addEventListener('keydown',e=>{
+  if(vk.hidden||e.target.closest('input,textarea'))return;
+  if(e.key==='a'||e.key==='1')choose('a');else if(e.key==='b'||e.key==='2')choose('b');else if(e.key==='Backspace'){e.preventDefault();back()}
+});
+render(false);
+try{if(localStorage.getItem('knappen-tab')==='info')tab('info')}catch(e){}
+}
+</script>
+</body>
+</html>
